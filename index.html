@@ -177,53 +177,6 @@ p{font-size:clamp(17px,4.9vw,20px);line-height:1.85}
 .wish{font-size:clamp(27px,7.6vw,33px);padding:22px}
 .marquee span{font-size:16px}
 footer{font-size:13px}
-/* === skala HP ekstra besar === */
-body{font-size:19px}
-.hero h1{font-size:clamp(86px,26vw,150px)}
-.hero h2{font-size:clamp(18px,5.6vw,26px)}
-.hero p{font-size:clamp(19px,5.4vw,22px)}
-#envelope h1{font-size:clamp(72px,21vw,104px)}
-.env-card{max-width:96vw;padding:52px 24px}
-.seal{width:128px;height:128px;font-size:62px}
-#envelope p{font-size:20px;line-height:1.8}
-.btn{font-size:19px;padding:20px 46px;min-height:64px}
-section{padding:70px 16px}
-section .script{font-size:clamp(54px,15.5vw,76px)!important}
-.step{font-size:13px;padding:9px 20px}
-.big23{font-size:clamp(140px,42vw,200px)}
-p{font-size:clamp(19px,5.8vw,23px);line-height:1.9}
-.letter p{font-size:clamp(22px,6.4vw,27px)}
-#count div{min-width:80px;padding:18px 10px}
-#count b{font-size:clamp(36px,11vw,48px)}
-.timeline h3{font-size:clamp(24px,7vw,29px)}
-.timeline p{font-size:clamp(18px,5.4vw,21px)}
-.grid{columns:1;column-gap:0;padding:0 8px}
-@media(min-width:620px){.grid{columns:2;column-gap:10px}}
-@media(min-width:900px){.grid{columns:3}}
-.ph{margin-bottom:14px}
-.ph figcaption{font-size:16px;padding:34px 14px 12px}
-.wish{font-size:clamp(30px,8.6vw,38px);padding:26px}
-.cake-wrap{transform:scale(1.12);margin-top:44px;margin-bottom:26px}
-@media(max-width:360px){.cake-wrap{transform:scale(.98)}}
-#cakeText{font-size:clamp(19px,5.6vw,23px)}
-.marquee span{font-size:18px}
-#spotifyCard{width:min(380px,94vw)!important}
-footer{font-size:14px}
-
-#cakeText{font-size:clamp(17px,4.9vw,20px)}
-/* === audit final: makin besar, makin lega === */
-.hero h1{font-size:clamp(78px,23vw,132px)}
-section .script{font-size:clamp(48px,13.5vw,66px)!important}
-p{font-size:clamp(18px,5.2vw,21px)}
-.letter p{font-size:clamp(20px,5.8vw,24px)}
-.ph figcaption{font-size:14px}
-#musicBtn{bottom:calc(16px + env(safe-area-inset-bottom));right:16px;background:rgba(43,10,22,.92)}
-.hero{padding-bottom:56px}
-
-
-
-
-
 </style></head><body>
 <div id="progress"></div>
 
@@ -243,9 +196,12 @@ p{font-size:clamp(18px,5.2vw,21px)}
  <h2>SYAKIRANI ALVITANIA</h2>
  <div class="line"></div>
  <p>23 tahun &nbsp;•&nbsp; 12 Desember 2026</p>
- <div id="spotifyCard" style="margin-top:26px;width:min(340px,90vw);border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.65);background:rgba(43,10,22,.72);backdrop-filter:blur(8px);box-shadow:0 16px 36px rgba(0,0,0,.45)">
-<div style="padding:12px 16px 4px;font-size:13px;letter-spacing:.1em;color:#e8c98a;text-align:left">♪ LAGU KITA HARI INI<br><b style="color:#fff;font-size:16px">Serta Mulia - Sal Priadi</b><br><span style="letter-spacing:0;color:#f3e9d7;font-size:13px">Langsung bunyi buat kamu, sayang</span></div>
-<div id="spotifyEmbed"></div></div>
+ <div id="spotifyCard" style="margin-top:22px;width:min(330px,88vw);border-radius:16px;overflow:hidden;border:1px solid rgba(201,162,75,.55);background:rgba(43,10,22,.66);backdrop-filter:blur(8px);box-shadow:0 12px 28px rgba(0,0,0,.4)">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px 7px">
+<span style="font-size:13px;letter-spacing:.06em;color:#e8c98a">♪ <b style="color:#fff">Serta Mulia</b> - Sal Priadi</span>
+<button id="spToggle" aria-label="Kecilkan kartu musik" style="background:transparent;border:1px solid rgba(201,162,75,.6);color:#e8c98a;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1">-</button>
+</div>
+<div id="spBody" style="transition:height .45s ease;overflow:hidden"><div id="spotifyEmbed"></div></div></div>
 <div class="scroll-hint">GESER KE BAWAH ↓</div>
 </div>
 
@@ -415,7 +371,7 @@ const musicBtn=$('#musicBtn');
 let spController=null,spReady=false,spPlaying=false,wantPlay=false;
 window.onSpotifyIframeApiReady=(IFrameAPI)=>{
  const el=document.getElementById('spotifyEmbed');
- IFrameAPI.createController(el,{uri:'spotify:track:1CVUWAC845LKEDHH0l8XG2',width:'100%',height:152,theme:0},(controller)=>{
+ IFrameAPI.createController(el,{uri:'spotify:track:1CVUWAC845LKEDHH0l8XG2',width:'100%',height:80,theme:0},(controller)=>{
   spController=controller;
   controller.addListener('ready',()=>{spReady=true;if(wantPlay)controller.play();});
   controller.addListener('playback_update',e=>{spPlaying=!e.data.isPaused;
@@ -431,6 +387,13 @@ $('#openBtn').addEventListener('click',()=>{
 });
 musicBtn.addEventListener('click',()=>{
  if(spController)spController.togglePlay();
+});
+let spOpen=true;
+document.getElementById('spToggle').addEventListener('click',function(){
+ spOpen=!spOpen;
+ document.getElementById('spBody').style.height=spOpen?'80px':'0px';
+ this.textContent=spOpen?'-':'+';
+ this.setAttribute('aria-label',spOpen?'Kecilkan kartu musik':'Besarkan kartu musik');
 });
 // countdown / age counter
 const target=new Date('2026-12-12T00:00:00+07:00'),born=new Date('2003-12-12T00:00:00+07:00');
