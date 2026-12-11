@@ -177,6 +177,41 @@ p{font-size:clamp(17px,4.9vw,20px);line-height:1.85}
 .wish{font-size:clamp(27px,7.6vw,33px);padding:22px}
 .marquee span{font-size:16px}
 footer{font-size:13px}
+
+/* === ROMBAK ELEGAN v4 === */
+:root{--gold:#c9a24b;--goldl:#ecd3a0;--marun:#4a0e1e;--marun2:#6b1530;--krem:#faf4e8}
+body{background:linear-gradient(180deg,#2b0a16,#4a0e1e 30%,#380c1b)}
+section{position:relative}
+section .script{background:linear-gradient(100deg,#f6e3b4,#c9a24b 45%,#fff3d6 60%,#c9a24b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 14px rgba(201,162,75,.25))}
+.step{border:1px solid rgba(201,162,75,.55);background:rgba(201,162,75,.08);color:var(--goldl);backdrop-filter:blur(6px)}
+.hero{box-shadow:inset 0 0 0 1px rgba(236,211,160,.35),inset 0 -120px 120px rgba(43,10,22,.85),inset 0 80px 90px rgba(43,10,22,.45)}
+.hero::after{content:"";position:absolute;inset:14px;border:1px solid rgba(236,211,160,.5);border-radius:18px;pointer-events:none}
+.hero .kicker{letter-spacing:.5em;color:var(--goldl);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero h1{text-shadow:none;filter:drop-shadow(0 6px 26px rgba(0,0,0,.55))}
+.hero h2{letter-spacing:.34em}
+.hero .line{background:linear-gradient(90deg,transparent,var(--gold),transparent);height:1px;position:relative}
+.marquee{background:linear-gradient(90deg,#2b0a16,#5c1228,#2b0a16);border-top:1px solid rgba(201,162,75,.5);border-bottom:1px solid rgba(201,162,75,.5)}
+.marquee span{font-family:'Playfair Display',serif;font-style:italic;letter-spacing:.14em;color:var(--goldl)}
+#count div{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(201,162,75,.55);border-radius:18px;backdrop-filter:blur(8px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+#count b{color:#fff;text-shadow:0 2px 16px rgba(201,162,75,.45)}
+.big23{background:linear-gradient(180deg,#fff3d6,#c9a24b 70%,#8a6a24);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 34px rgba(201,162,75,.3))}
+.timeline{border-left:1px solid rgba(201,162,75,.45);margin-left:8px;padding-left:26px;text-align:left}
+.timeline>div{position:relative;margin-bottom:34px}
+.timeline>div::before{content:"";position:absolute;left:-32px;top:8px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3d6,#c9a24b);box-shadow:0 0 0 4px rgba(201,162,75,.18),0 0 18px rgba(201,162,75,.6)}
+.timeline h3{color:#fff}
+.ph{background:#fffdf8;padding:8px 8px 0;border-radius:10px;box-shadow:0 18px 38px rgba(0,0,0,.45);transition:transform .35s ease}
+.ph img{border-radius:6px}
+.ph figcaption{font-family:'Dancing Script',cursive;font-size:19px;color:#6b1530;background:transparent;text-shadow:none;padding:8px 6px 12px;text-align:center}
+.letter{background:linear-gradient(180deg,#fffaf0,#f7ecd9);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(201,162,75,.5);padding:38px 28px;position:relative}
+.letter::before{content:"🤎";position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:#4a0e1e;border:1px solid rgba(201,162,75,.7);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.wish{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(201,162,75,.1));border:1px solid rgba(201,162,75,.5);border-radius:20px;backdrop-filter:blur(8px);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.btn{background:linear-gradient(120deg,#e8c98a,#c9a24b 55%,#a88620);color:#3a2405;box-shadow:0 14px 32px rgba(201,162,75,.4);border:none}
+.env-card{background:linear-gradient(165deg,#5c1228,#380c1b);border:1px solid rgba(236,211,160,.65);box-shadow:0 34px 70px rgba(0,0,0,.6),inset 0 0 0 6px rgba(201,162,75,.12)}
+.seal{background:radial-gradient(circle at 32% 30%,#f2d894,#c9a24b 55%,#8a6a24);box-shadow:0 14px 34px rgba(201,162,75,.5),inset 0 -6px 14px rgba(0,0,0,.25)}
+#spotifyCard{border-radius:18px!important;border-color:rgba(236,211,160,.6)!important;box-shadow:0 18px 40px rgba(0,0,0,.5)!important}
+.cake-wrap{filter:drop-shadow(0 24px 44px rgba(201,162,75,.28))}
+#musicBtn{background:linear-gradient(140deg,#e8c98a,#c9a24b);color:#3a2405;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+footer{letter-spacing:.18em;color:rgba(236,211,160,.75)}
 </style></head><body>
 <div id="progress"></div>
 
@@ -375,7 +410,7 @@ window.onSpotifyIframeApiReady=(IFrameAPI)=>{
  const el=document.getElementById('spotifyEmbed');
  IFrameAPI.createController(el,{uri:'spotify:track:1CVUWAC845LKEDHH0l8XG2',width:'100%',height:80,theme:0},(controller)=>{
   spController=controller;
-  controller.addListener('ready',()=>{spReady=true;if(wantPlay)controller.play();});
+  controller.addListener('ready',()=>{spReady=true;if(wantPlay){controller.play();setTimeout(()=>{if(!spPlaying)controller.play();},1200);setTimeout(()=>{if(!spPlaying)controller.play();},3000);}});
   controller.addListener('playback_update',e=>{spPlaying=!e.data.isPaused;
    musicBtn.textContent=spPlaying?'⏸️':'🎵';});
  });
@@ -500,7 +535,7 @@ $('#copyLink').addEventListener('click',async()=>{
 // kelopak & sparkle jatuh terus (ambient)
 const pc=$('#petals'),pctx=pc.getContext('2d');let petals=[];
 function sizePc(){pc.width=innerWidth;pc.height=innerHeight}sizePc();addEventListener('resize',sizePc);
-for(let i=0;i<36;i++)petals.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:Math.random()*7+4,vy:Math.random()*.7+.35,vx:Math.random()*.6-.3,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.02,c:['rgba(232,201,138,.75)','rgba(201,162,75,.6)','rgba(250,244,232,.55)','rgba(168,58,92,.55)'][i%4]});
+for(let i=0;i<14;i++)petals.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:Math.random()*4+2.5,vy:Math.random()*.4+.18,vx:Math.random()*.6-.3,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.02,c:['rgba(232,201,138,.75)','rgba(201,162,75,.6)','rgba(250,244,232,.55)','rgba(168,58,92,.55)'][i%4]});
 (function petalFrame(){pctx.clearRect(0,0,pc.width,pc.height);
  for(const p of petals){p.y+=p.vy;p.x+=p.vx+Math.sin(p.y/40)*.3;p.r+=p.vr;
   if(p.y>innerHeight+16){p.y=-16;p.x=Math.random()*innerWidth;}
