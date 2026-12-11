@@ -453,9 +453,10 @@ document.getElementById('spToggle').addEventListener('click',function(){
 // countdown / age counter
 const target=new Date('2026-12-12T00:00:00+07:00'),born=new Date('2003-12-12T00:00:00+07:00');
 function pad(n){return String(n).padStart(2,'0')}
+let wasCounting=false,celebrated=false;
 function updateCount(){
  const now=new Date(),diff=target-now,box=$('#count'),note=$('#countNote');
- if(diff>0){
+ if(diff>0){wasCounting=true;
   const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
   box.innerHTML=`<div><b>${d}</b><span>HARI</span></div><div><b>${pad(h)}</b><span>JAM</span></div><div><b>${pad(m)}</b><span>MENIT</span></div><div><b>${pad(s)}</b><span>DETIK</span></div>`;
   note.textContent='lagi menuju ulang tahunmu yang ke-23, sayang 🎂';
@@ -463,6 +464,10 @@ function updateCount(){
   const days=Math.floor((now-born)/864e5);
   box.innerHTML=`<div><b>23</b><span>TAHUN</span></div><div><b>276</b><span>BULAN</span></div><div><b>${days.toLocaleString('id-ID')}</b><span>HARI BERSINAR</span></div>`;
   note.textContent='hari ini kamu resmi 23 tahun. Selamat ulang tahun, sayangku! 🎉';
+  if(wasCounting&&!celebrated){celebrated=true;
+   boom(320);setTimeout(()=>boom(260),450);setTimeout(()=>boom(260),950);
+   if(navigator.vibrate)navigator.vibrate([120,60,120,60,240]);
+  }
  }
 }
 updateCount();setInterval(updateCount,1000);
