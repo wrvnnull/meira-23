@@ -212,6 +212,19 @@ section .script{background:linear-gradient(100deg,#f6e3b4,#c9a24b 45%,#fff3d6 60
 .cake-wrap{filter:drop-shadow(0 24px 44px rgba(201,162,75,.28))}
 #musicBtn{background:linear-gradient(140deg,#e8c98a,#c9a24b);color:#3a2405;box-shadow:0 12px 28px rgba(0,0,0,.45)}
 footer{letter-spacing:.18em;color:rgba(236,211,160,.75)}
+
+/* === perbaikan kontras audit v4.1 === */
+.letter{color:#4a2430;margin-top:26px;overflow:visible}
+.letter p{color:#4a2430}
+.letter .script{background:linear-gradient(100deg,#8a1c3f,#6b1530);-webkit-background-clip:text;background-clip:text}
+.wish{color:#faf4e8}
+.wish:nth-child(even){background:linear-gradient(150deg,#fffaf0,#f3e3c8);color:#6b1530}
+.ph figcaption{position:static!important}
+.scroll-hint{white-space:nowrap;letter-spacing:.18em;font-size:11px}
+.hero .kicker{background:rgba(43,10,22,.45);padding:8px 14px 8px 20px;border-radius:999px;backdrop-filter:blur(4px)}
+.timeline{margin-left:16px}
+#count small,#count span{font-size:13px}
+.step{white-space:nowrap;font-size:11px}
 </style></head><body>
 <div id="progress"></div>
 
@@ -380,7 +393,7 @@ footer{letter-spacing:.18em;color:rgba(236,211,160,.75)}
 Lagu: "Serta Mulia" - Sal Priadi via Spotify</footer>
 
 <button id="musicBtn" title="Musik">🎵</button>
-<div id="lightbox"><img alt="Foto Meira"><p></p><div id="lbCount"></div><button class="lb-nav" id="lbPrev">‹</button><button class="lb-nav" id="lbNext">›</button></div>
+<div id="lightbox"><button id="lbClose" aria-label="Tutup foto" style="position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(236,211,160,.7);background:rgba(43,10,22,.8);color:#ecd3a0;font-size:22px;cursor:pointer;z-index:2">✕</button><img alt="Foto Meira"><p></p><div id="lbCount"></div><button class="lb-nav" id="lbPrev">‹</button><button class="lb-nav" id="lbNext">›</button></div>
 <canvas id="petals"></canvas>
 <canvas id="confetti"></canvas>
 
@@ -452,6 +465,7 @@ updateCount();setInterval(updateCount,1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // lightbox dengan navigasi geser/tombol
+document.getElementById('lbClose').addEventListener('click',e=>{e.stopPropagation();document.getElementById('lightbox').style.display='none';});
 const lb=$('#lightbox'),photos=[...document.querySelectorAll('.ph')];let lbIdx=0;
 function showLb(i){lbIdx=(i+photos.length)%photos.length;const ph=photos[lbIdx];
  lb.querySelector('img').src=ph.querySelector('img').src;
