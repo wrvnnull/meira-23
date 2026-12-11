@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Selamat Ulang Tahun, Meira 🤎</title>
 <meta name="description" content="12.12.2026 — Happy 23rd, Meira Syakirani Alvitania. Dari Irvan, dengan sayang.">
 <meta property="og:type" content="website">
@@ -118,6 +118,38 @@ canvas#petals{position:fixed;inset:0;pointer-events:none;z-index:5}
 #lbPrev{left:14px}#lbNext{right:14px}
 #lbCount{color:#cdb894;font-size:12px;letter-spacing:.2em;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* === skala HP pas: nggak kekecilan, nggak kegedean === */
+html{-webkit-text-size-adjust:100%}
+body{font-size:16px}
+.hero{padding:44px 20px 96px}
+.hero h1{font-size:clamp(58px,17vw,96px)}
+.hero h2{font-size:clamp(15px,4.4vw,22px);letter-spacing:.18em}
+#envelope h1{font-size:clamp(52px,15vw,72px)}
+.env-card{padding:38px 24px}
+section{padding:56px 20px}
+section .script{font-size:clamp(36px,10vw,48px)!important}
+.big23{font-size:clamp(92px,28vw,132px)}
+p{font-size:clamp(15px,4.1vw,17px)}
+.letter p{font-size:clamp(16px,4.5vw,19px)}
+#count{gap:9px}
+#count div{min-width:68px;padding:14px 8px}
+#count b{font-size:clamp(26px,8vw,36px)}
+.grid{column-gap:8px;padding:0 10px}
+.ph{margin-bottom:8px}
+.ph figcaption{font-size:11px;padding:22px 9px 8px}
+.timeline{padding-left:22px}
+.timeline h3{font-size:clamp(18px,5vw,21px)}
+.wishes{grid-template-columns:1fr;max-width:420px}
+.wish{font-size:clamp(23px,6.4vw,27px);padding:18px 20px}
+@media(min-width:620px){.wishes{grid-template-columns:1fr 1fr;max-width:700px}}
+.cake-wrap{width:min(280px,88vw)}
+@media(max-width:360px){.cake-wrap{transform:scale(.88);margin-top:20px}}
+.btn{font-size:16px;padding:16px 36px;min-height:52px}
+#musicBtn{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+#ytWrap{width:152px!important;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+footer{padding-bottom:110px}
+img.full{width:calc(100% - 20px)}
+
 
 
 </style></head><body>
