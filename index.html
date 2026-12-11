@@ -210,7 +210,10 @@ p{font-size:clamp(18px,5.2vw,21px)}
  <h2>SYAKIRANI ALVITANIA</h2>
  <div class="line"></div>
  <p>23 tahun &nbsp;•&nbsp; 12 Desember 2026</p>
- <div class="scroll-hint">GESER KE BAWAH ↓</div>
+ <div id="spotifyCard" style="margin-top:26px;width:min(340px,90vw);border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.65);background:rgba(43,10,22,.72);backdrop-filter:blur(8px);box-shadow:0 16px 36px rgba(0,0,0,.45)">
+<div style="padding:12px 16px 4px;font-size:13px;letter-spacing:.1em;color:#e8c98a;text-align:left">♪ LAGU KITA HARI INI<br><b style="color:#fff;font-size:16px">Serta Mulia - Sal Priadi</b><br><span style="letter-spacing:0;color:#f3e9d7;font-size:13px">Ketuk tombol play-nya ya, sayang</span></div>
+<iframe title="Serta Mulia - Sal Priadi di Spotify" src="https://open.spotify.com/embed/track/1CVUWAC845LKEDHH0l8XG2?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="display:block"></iframe></div>
+<div class="scroll-hint">GESER KE BAWAH ↓</div>
 </div>
 
 <div class="marquee"><span>HAPPY 23RD ✦ MEIRA SYAKIRANI ALVITANIA ✦ 12 . 12 . 2026 ✦ SERTA MULIA ✦ PANJANG UMURNYA ✦ HAPPY 23RD ✦ MEIRA SYAKIRANI ALVITANIA ✦ 12 . 12 . 2026 ✦ SERTA MULIA ✦ PANJANG UMURNYA ✦&nbsp;</span></div>
@@ -381,6 +384,9 @@ $('#openBtn').addEventListener('click',()=>{
  bgm.play().catch(()=>{});
  musicBtn.style.display='block';musicBtn.textContent='⏸️';
  setTimeout(()=>$('#envelope').remove(),1000);
+});
+document.getElementById('spotifyCard').addEventListener('pointerdown',()=>{
+ if(!bgm.paused){bgm.pause();musicBtn.textContent='🎵';}
 });
 musicBtn.addEventListener('click',()=>{
  if(bgm.paused){bgm.play().catch(()=>{});musicBtn.textContent='⏸️';}
