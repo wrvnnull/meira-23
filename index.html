@@ -210,10 +210,7 @@ p{font-size:clamp(18px,5.2vw,21px)}
  <h2>SYAKIRANI ALVITANIA</h2>
  <div class="line"></div>
  <p>23 tahun &nbsp;•&nbsp; 12 Desember 2026</p>
- <div id="ytWrap" style="margin-top:26px;width:min(300px,86vw);border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.65);background:rgba(43,10,22,.72);backdrop-filter:blur(8px);box-shadow:0 16px 36px rgba(0,0,0,.45)">
-<div style="padding:10px 14px;font-size:13px;letter-spacing:.1em;color:#e8c98a;text-align:left">♪ LAGU KITA HARI INI<br><b style="color:#fff;font-size:15px">Serta Mulia - Sal Priadi</b></div>
-<div id="yt"></div></div>
-<div class="scroll-hint">GESER KE BAWAH ↓</div>
+ <div class="scroll-hint">GESER KE BAWAH ↓</div>
 </div>
 
 <div class="marquee"><span>HAPPY 23RD ✦ MEIRA SYAKIRANI ALVITANIA ✦ 12 . 12 . 2026 ✦ SERTA MULIA ✦ PANJANG UMURNYA ✦ HAPPY 23RD ✦ MEIRA SYAKIRANI ALVITANIA ✦ 12 . 12 . 2026 ✦ SERTA MULIA ✦ PANJANG UMURNYA ✦&nbsp;</span></div>
@@ -351,15 +348,14 @@ p{font-size:clamp(18px,5.2vw,21px)}
 </section>
 
 <footer>DIBUAT DENGAN SAYANG • IRVAN × MEIRA • 12.12.2026<br>
-Backsound: “Serta Mulia” - Sal Priadi (streaming resmi via YouTube)</footer>
+Backsound piano: "Meditation Impromptu 01" - Kevin MacLeod (CC BY 4.0)</footer>
 
 <button id="musicBtn" title="Musik">🎵</button>
 <div id="lightbox"><img alt="Foto Meira"><p></p><div id="lbCount"></div><button class="lb-nav" id="lbPrev">‹</button><button class="lb-nav" id="lbNext">›</button></div>
 <canvas id="petals"></canvas>
 <canvas id="confetti"></canvas>
-<audio id="bgm" loop preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3"></audio>
+<audio id="bgm" loop preload="auto" src="backsound.mp3"></audio>
 
-<script src="https://www.youtube.com/iframe_api"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
@@ -378,40 +374,17 @@ function tick(){if(ticking)return;ticking=true;
   for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;p.l--;
    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62);ctx.restore();}
   if(parts.length)requestAnimationFrame(frame);else{ctx.clearRect(0,0,cv.width,cv.height);ticking=false;}})();}
-// amplop + musik: "Serta Mulia" - Sal Priadi via YouTube resmi, piano cadangan otomatis
-const bgm=$('#bgm'),musicBtn=$('#musicBtn'),ytWrap=$('#ytWrap');bgm.volume=0.55;
-let ytPlayer=null,ytReady=false,ytPlaying=false,wantMusic=false,fallbackTimer=null;
-window.onYouTubeIframeAPIReady=function(){
- ytPlayer=new YT.Player('yt',{width:'100%',height:150,videoId:'q6on6wvbvwk',
-  playerVars:{autoplay:1,mute:1,controls:0,loop:1,playlist:'q6on6wvbvwk',playsinline:1,rel:0},
-  events:{onReady:()=>{ytReady=true;ytPlayer.setVolume(85);
-            if(wantMusic){ytPlayer.unMute();ytPlayer.seekTo(0,true);ytPlayer.playVideo();}},
-          onStateChange:e=>{ytPlaying=(e.data===YT.PlayerState.PLAYING);
-            if(ytPlaying){bgm.pause();clearTimeout(fallbackTimer);}},
-          onError:()=>{ytReady=false;if(wantMusic)bgm.play().catch(()=>{});}}});
-};
-function playMusic(){
- wantMusic=true;
- if(ytReady&&ytPlayer){try{ytPlayer.unMute();ytPlayer.setVolume(85);ytPlayer.playVideo();}catch(e){}}
- // kalau YouTube belum bunyi dalam 2,5 detik, piano cadangan langsung main
- clearTimeout(fallbackTimer);
- fallbackTimer=setTimeout(()=>{if(wantMusic&&!ytPlaying)bgm.play().catch(()=>{});},2500);
- if(!ytReady)bgm.play().catch(()=>{});
-}
-function pauseMusic(){
- wantMusic=false;clearTimeout(fallbackTimer);
- if(ytReady&&ytPlayer){try{ytPlayer.pauseVideo();}catch(e){}}
- bgm.pause();
-}
+// amplop + musik piano lokal, langsung bunyi tanpa iklan
+const bgm=$('#bgm'),musicBtn=$('#musicBtn');bgm.volume=0.6;
 $('#openBtn').addEventListener('click',()=>{
  $('#envelope').classList.add('open');boom(220);
- playMusic();musicBtn.style.display='block';musicBtn.textContent='⏸️';
+ bgm.play().catch(()=>{});
+ musicBtn.style.display='block';musicBtn.textContent='⏸️';
  setTimeout(()=>$('#envelope').remove(),1000);
 });
 musicBtn.addEventListener('click',()=>{
- const playing=ytPlaying||!bgm.paused;
- if(playing){pauseMusic();musicBtn.textContent='🎵';}
- else{playMusic();musicBtn.textContent='⏸️';}
+ if(bgm.paused){bgm.play().catch(()=>{});musicBtn.textContent='⏸️';}
+ else{bgm.pause();musicBtn.textContent='🎵';}
 });
 // countdown / age counter
 const target=new Date('2026-12-12T00:00:00+07:00'),born=new Date('2003-12-12T00:00:00+07:00');
